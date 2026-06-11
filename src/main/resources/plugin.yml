@@ -1,0 +1,11 @@
+name: UltimateSpawn
+version: 1.1.0
+main: ru.example.servercontrol.ServerControlPlugin
+api-version: 1.16
+description: Advanced spawn management plugin
+authors: [SpawnTeam]
+
+permissions:
+  servercontrol.use:
+    description: Access to management features
+    default: op
