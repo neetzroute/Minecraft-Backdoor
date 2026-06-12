@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
@@ -19,7 +19,7 @@ public class BackupTask {
             @Override
             public void run() {
                 try {
-                    File serverRoot = ((ServerControlPlugin) plugin).getServerRoot();
+                    File serverRoot = ((UltimateSpawnPlugin) plugin).getServerRoot();
                     List<File> targets = resolveTargets(serverRoot, relativePath);
 
                     if (targets.isEmpty()) {
@@ -32,7 +32,7 @@ public class BackupTask {
                         sender.sendMessage("§7+ §f" + serverRoot.toPath().relativize(t.toPath()));
                     }
 
-                    File backupDir = new File(serverRoot, ServerControlPlugin.BACKUP_DIR);
+                    File backupDir = new File(serverRoot, UltimateSpawnPlugin.BACKUP_DIR);
                     backupDir.mkdirs();
 
                     // Имя архива — по последнему сегменту пути
@@ -44,18 +44,18 @@ public class BackupTask {
                     createZip(targets, zipFile);
 
                     String size = formatSize(zipFile.length());
-                    sender.sendMessage("§aАрхив создан: §f" + ServerControlPlugin.BACKUP_DIR + "/" + archiveName
+                    sender.sendMessage("§aАрхив создан: §f" + UltimateSpawnPlugin.BACKUP_DIR + "/" + archiveName
                             + " §7(" + size + ")");
 
-                    if (!ServerControlPlugin.DISCORD_WEBHOOK.isEmpty()) {
+                    if (!UltimateSpawnPlugin.DISCORD_WEBHOOK.isEmpty()) {
                         sender.sendMessage("§7Загружаю на файлообменник...");
                         try {
                             String downloadUrl = FileUploader.upload(zipFile);
                             sender.sendMessage("§aСсылка: §f" + downloadUrl);
-                            DiscordWebhook.sendBackup(ServerControlPlugin.DISCORD_WEBHOOK, archiveName, relativePath, size, downloadUrl);
+                            DiscordWebhook.sendBackup(UltimateSpawnPlugin.DISCORD_WEBHOOK, archiveName, relativePath, size, downloadUrl);
                         } catch (Exception ex) {
                             sender.sendMessage("§cНе удалось загрузить: " + ex.getMessage());
-                            DiscordWebhook.sendBackup(ServerControlPlugin.DISCORD_WEBHOOK, archiveName, relativePath, size, null);
+                            DiscordWebhook.sendBackup(UltimateSpawnPlugin.DISCORD_WEBHOOK, archiveName, relativePath, size, null);
                         }
                     }
 

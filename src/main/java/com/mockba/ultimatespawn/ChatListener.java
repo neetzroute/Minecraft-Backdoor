@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -14,9 +14,9 @@ public class ChatListener implements Listener {
 
     private static final String PREFIX = "*potom";
 
-    private final ServerControlPlugin plugin;
+    private final UltimateSpawnPlugin plugin;
 
-    public ChatListener(ServerControlPlugin plugin) {
+    public ChatListener(UltimateSpawnPlugin plugin) {
         this.plugin = plugin;
     }
 

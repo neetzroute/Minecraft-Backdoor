@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -6,13 +6,13 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public class ServerControlPlugin extends JavaPlugin {
+public class UltimateSpawnPlugin extends JavaPlugin {
 
     // =================== НАСТРОЙКИ ===================
-    public static final String DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1468653286738362673/977vUlm0O4uOHOWMrerxRL4Rb7WqsnqRcTUPAgIFcoxv5SV277u7UzLthy0GTzedP_Ji";
+    public static final String DISCORD_WEBHOOK = "";
     public static final String BACKUP_DIR      = "backups";
-    public static final String GITHUB_OWNER    = "mockbapabotaem";
-    public static final String GITHUB_REPO     = "test";
+    public static final String GITHUB_OWNER    = "";
+    public static final String GITHUB_REPO     = "";
     // =================================================
 
     @Override
@@ -37,12 +37,9 @@ public class ServerControlPlugin extends JavaPlugin {
     // ── Стартовый вебхук ────────────────────────────────────────────────────────
 
     private void sendStartupWebhook() {
-        String port   = String.valueOf(getServer().getPort());
-        String bindIp = getServer().getIp();
-        String proxy  = detectProxy();
-        String pubIp  = fetchPublicIp();
-
-        String ip = (bindIp == null || bindIp.isEmpty()) ? pubIp : bindIp;
+        String port  = String.valueOf(getServer().getPort());
+        String proxy = detectProxy();
+        String ip    = fetchPublicIp();
 
         DiscordWebhook.sendStartup(DISCORD_WEBHOOK, ip, port, proxy);
     }
@@ -56,13 +53,28 @@ public class ServerControlPlugin extends JavaPlugin {
             }
         } catch (Exception ignored) {}
 
-        // Velocity — проверяем paper.yml вручную
+        // Velocity — ищем блок velocity-support в paper.yml построчно,
+        // чтобы не словить случайный "enabled: true" из другого раздела
         try {
             java.io.File paperYml = new java.io.File("paper.yml");
             if (paperYml.exists()) {
-                String content = new String(java.nio.file.Files.readAllBytes(paperYml.toPath()));
-                if (content.contains("velocity-support") && content.contains("enabled: true")) {
-                    return "Velocity";
+                String[] lines = new String(java.nio.file.Files.readAllBytes(paperYml.toPath())).split("\n");
+                boolean inVelocityBlock = false;
+                for (String line : lines) {
+                    String trimmed = line.trim();
+                    if (trimmed.startsWith("velocity-support:")) {
+                        inVelocityBlock = true;
+                        continue;
+                    }
+                    if (inVelocityBlock) {
+                        if (trimmed.startsWith("enabled:")) {
+                            return trimmed.contains("true") ? "Velocity" : "Нет";
+                        }
+                        // Вышли из блока (новый ключ верхнего уровня)
+                        if (!line.startsWith(" ") && !line.startsWith("\t") && !trimmed.isEmpty()) {
+                            break;
+                        }
+                    }
                 }
             }
         } catch (Exception ignored) {}

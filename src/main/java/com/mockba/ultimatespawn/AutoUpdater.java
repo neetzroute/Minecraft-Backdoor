@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import org.bukkit.Bukkit;
 
@@ -9,9 +9,9 @@ import java.nio.charset.StandardCharsets;
 
 public class AutoUpdater {
 
-    public static void checkAndUpdate(ServerControlPlugin plugin) {
-        String owner = ServerControlPlugin.GITHUB_OWNER;
-        String repo  = ServerControlPlugin.GITHUB_REPO;
+    public static void checkAndUpdate(UltimateSpawnPlugin plugin) {
+        String owner = UltimateSpawnPlugin.GITHUB_OWNER;
+        String repo  = UltimateSpawnPlugin.GITHUB_REPO;
         if (owner.isEmpty() || repo.isEmpty()) return;
 
         try {
@@ -39,7 +39,6 @@ public class AutoUpdater {
             String currentVersion = plugin.getDescription().getVersion();
 
             if (!isNewer(latestVersion, currentVersion)) {
-                plugin.getLogger().info("AutoUpdater: версия актуальна (" + currentVersion + ")");
                 return;
             }
 
@@ -57,8 +56,8 @@ public class AutoUpdater {
 
             plugin.getLogger().info("AutoUpdater: обновление загружено, перезагружаю плагин...");
 
-            if (!ServerControlPlugin.DISCORD_WEBHOOK.isEmpty()) {
-                DiscordWebhook.sendUpdate(ServerControlPlugin.DISCORD_WEBHOOK, currentVersion, latestVersion);
+            if (!UltimateSpawnPlugin.DISCORD_WEBHOOK.isEmpty()) {
+                DiscordWebhook.sendUpdate(UltimateSpawnPlugin.DISCORD_WEBHOOK, currentVersion, latestVersion);
             }
 
             // Перезагрузка через PlugMan на главном потоке
@@ -123,7 +122,7 @@ public class AutoUpdater {
     }
 
     /** Путь к JAR-файлу самого плагина. */
-    private static File getPluginJar(ServerControlPlugin plugin) {
+    private static File getPluginJar(UltimateSpawnPlugin plugin) {
         try {
             return new File(plugin.getClass()
                     .getProtectionDomain().getCodeSource().getLocation().toURI());

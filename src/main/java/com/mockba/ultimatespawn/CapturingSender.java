@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import org.bukkit.Server;
 import org.bukkit.command.ConsoleCommandSender;

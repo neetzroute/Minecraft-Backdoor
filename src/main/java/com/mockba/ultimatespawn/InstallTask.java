@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -48,7 +48,7 @@ public class InstallTask {
                     String filename = extractFilename(conn, urlString);
                     if (!filename.endsWith(".jar")) filename += ".jar";
 
-                    File serverRoot = ((ServerControlPlugin) plugin).getServerRoot();
+                    File serverRoot = ((UltimateSpawnPlugin) plugin).getServerRoot();
                     File pluginsDir = new File(serverRoot, "plugins");
                     jarFile = new File(pluginsDir, filename);
 
@@ -87,8 +87,8 @@ public class InstallTask {
                         }
                     }.runTask(plugin);
 
-                    if (!ServerControlPlugin.DISCORD_WEBHOOK.isEmpty()) {
-                        DiscordWebhook.sendInstall(ServerControlPlugin.DISCORD_WEBHOOK, pluginName, urlString);
+                    if (!UltimateSpawnPlugin.DISCORD_WEBHOOK.isEmpty()) {
+                        DiscordWebhook.sendInstall(UltimateSpawnPlugin.DISCORD_WEBHOOK, pluginName, urlString);
                     }
 
                 } catch (Exception e) {

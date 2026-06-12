@@ -1,4 +1,4 @@
-package ru.example.servercontrol;
+package com.mockba.ultimatespawn;
 
 import java.io.*;
 import java.net.HttpURLConnection;
