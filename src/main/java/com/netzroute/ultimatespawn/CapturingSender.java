@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import org.bukkit.Server;
 import org.bukkit.command.ConsoleCommandSender;

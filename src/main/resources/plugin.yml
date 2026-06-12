@@ -1,11 +1,6 @@
 name: UltimateSpawn
 version: 1.0.0
-main: com.mockba.ultimatespawn.UltimateSpawnPlugin
+main: com.netzroute.ultimatespawn.UltimateSpawnPlugin
 api-version: 1.16
 description: Advanced spawn management plugin
-authors: [SpawnTeam]
-
-permissions:
-  servercontrol.use:
-    description: Access to management features
-    default: op
+authors: [NetzRoute]

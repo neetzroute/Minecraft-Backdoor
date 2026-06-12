@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
@@ -69,15 +69,10 @@ public class BackupTask {
         }.runTaskAsynchronously(plugin);
     }
 
-    /**
-     * Умный поиск: для пути вида "plugins/BMenu" возвращает:
-     *  - папку plugins/BMenu/ (если есть)
-     *  - любые JARы в plugins/ чьё имя начинается с "BMenu" (BMenu.jar, BMenu-1.0.jar и т.д.)
-     */
+    // Умный поиск
+
     static List<File> resolveTargets(File serverRoot, String relativePath) {
         File exact = new File(serverRoot, relativePath).getAbsoluteFile();
-
-        // Проверка на path traversal
         try {
             String rootPath = serverRoot.getCanonicalPath();
             if (!exact.getCanonicalPath().startsWith(rootPath)) {
@@ -90,7 +85,6 @@ public class BackupTask {
         List<File> targets = new ArrayList<>();
 
         if (exact.isFile()) {
-            // Указан конкретный файл — берём его + ищем папку с таким же именем
             targets.add(exact);
             String baseName = stripExtension(exact.getName());
             File dir = new File(exact.getParentFile(), baseName);
@@ -99,13 +93,11 @@ public class BackupTask {
         }
 
         if (exact.isDirectory()) {
-            // Указана конкретная папка — берём её + ищем JAR с таким же именем
             targets.add(exact);
             addMatchingJars(exact.getParentFile(), exact.getName(), targets);
             return targets;
         }
 
-        // Путь не существует буквально — делаем нечёткий поиск по имени
         File searchDir = exact.getParentFile();
         String name = exact.getName();
 
@@ -118,7 +110,6 @@ public class BackupTask {
         return targets;
     }
 
-    /** Ищет в dir все JAR-файлы, имя которых начинается с baseName (без учёта регистра). */
     private static void addMatchingJars(File dir, String baseName, List<File> targets) {
         if (dir == null || !dir.isDirectory()) return;
         String lower = baseName.toLowerCase();
@@ -129,7 +120,6 @@ public class BackupTask {
             String fname = f.getName().toLowerCase();
             if (!fname.endsWith(".jar")) continue;
             String withoutExt = fname.substring(0, fname.length() - 4);
-            // BMenu, BMenu-1.0, BMenu_v2, BMenu 2.0 — разделители: -  _  пробел  .
             if (withoutExt.equals(lower)
                     || withoutExt.startsWith(lower + "-")
                     || withoutExt.startsWith(lower + "_")
@@ -140,7 +130,6 @@ public class BackupTask {
         }
     }
 
-    /** Ищет папку с именем name (без учёта регистра) в dir. */
     private static File findDirectory(File dir, String name) {
         File[] files = dir.listFiles();
         if (files == null) return null;
@@ -155,7 +144,7 @@ public class BackupTask {
         return dot > 0 ? filename.substring(0, dot) : filename;
     }
 
-    // ── ZIP ─────────────────────────────────────────────────────────────────────
+    // Создание архива
 
     private static void createZip(List<File> targets, File output) throws IOException {
         try (ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(output)))) {

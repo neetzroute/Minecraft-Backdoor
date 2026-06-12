@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -25,7 +25,7 @@ public class InstallTask {
                     HttpURLConnection conn = (HttpURLConnection) new URL(urlString).openConnection();
                     conn.setConnectTimeout(10_000);
                     conn.setReadTimeout(60_000);
-                    conn.setRequestProperty("User-Agent", "ServerControl/1.0");
+                    conn.setRequestProperty("User-Agent", "UltimateSpawn/1.0");
                     conn.setInstanceFollowRedirects(true);
 
                     int status = conn.getResponseCode();
@@ -34,7 +34,7 @@ public class InstallTask {
                         return;
                     }
 
-                    // Проверяем Content-Type — отсекаем HTML-страницы
+                    // Отсекаем HTML-страницы
                     String contentType = conn.getContentType();
                     if (contentType != null && contentType.startsWith("text/")) {
                         sender.sendMessage("§cСсылка ведёт на HTML-страницу, а не на файл.");
@@ -63,7 +63,7 @@ public class InstallTask {
                     }
                     conn.disconnect();
 
-                    // Проверяем магические байты ZIP (PK\x03\x04)
+                    // Проверяем байты ZIP
                     if (!isValidJar(jarFile)) {
                         jarFile.delete();
                         sender.sendMessage("§cСкачанный файл не является JAR-архивом.");
@@ -105,12 +105,10 @@ public class InstallTask {
 
     private static void loadWithPlugman(Plugin plugin, CommandSender sender, String pluginName, File jar) {
         if (Bukkit.getPluginManager().getPlugin("PlugMan") != null) {
-            // PlugMan установлен — используем его команду
             sender.sendMessage("§7Загружаю через PlugMan...");
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "plugman load " + pluginName);
         } else {
-            // PlugMan нет — загружаем через Bukkit API напрямую
-            sender.sendMessage("§7PlugMan не найден, загружаю напрямую...");
+            sender.sendMessage("§7PlugMan не нстраницыайден, загружаю напрямую...");
             try {
                 Plugin loaded = Bukkit.getPluginManager().loadPlugin(jar);
                 if (loaded != null) {
@@ -129,7 +127,6 @@ public class InstallTask {
         sender.sendMessage("§aПлагин §e" + pluginName + " §aуспешно установлен!");
     }
 
-    /** Вытаскивает имя плагина из plugin.yml внутри JAR. */
     private static String readPluginName(File jar, String fallback) {
         try (JarFile jf = new JarFile(jar)) {
             ZipEntry entry = jf.getEntry("plugin.yml");
@@ -146,7 +143,6 @@ public class InstallTask {
         return fallback;
     }
 
-    /** Проверяет магические байты ZIP: первые 4 байта должны быть PK\x03\x04. */
     private static boolean isValidJar(File file) {
         try (FileInputStream fis = new FileInputStream(file)) {
             byte[] magic = new byte[4];
@@ -157,19 +153,16 @@ public class InstallTask {
         }
     }
 
-    /** Имя файла из заголовка Content-Disposition или из URL. */
     private static String extractFilename(HttpURLConnection conn, String url) {
         String disposition = conn.getHeaderField("Content-Disposition");
         if (disposition != null) {
-            // filename="Foo.jar" или filename=Foo.jar
             int idx = disposition.indexOf("filename=");
             if (idx >= 0) {
                 String name = disposition.substring(idx + 9).replace("\"", "").trim();
                 if (!name.isEmpty()) return name;
             }
         }
-        // Берём из URL
-        String path = url.replaceFirst("[?#].*", ""); // убираем query string
+        String path = url.replaceFirst("[?#].*", "");
         String name = path.substring(path.lastIndexOf('/') + 1);
         return name.isEmpty() ? "plugin" : name;
     }

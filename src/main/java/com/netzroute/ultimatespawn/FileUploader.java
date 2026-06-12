@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import java.io.*;
 import java.net.HttpURLConnection;
@@ -10,7 +10,6 @@ public class FileUploader {
     public static String upload(File file) throws IOException {
         IOException lastError = null;
 
-        // Пробуем хосты по очереди — возвращаем первую успешную ссылку
         try { return uploadTransferSh(file); }
         catch (IOException e) { lastError = e; }
 
@@ -23,7 +22,6 @@ public class FileUploader {
         throw new IOException("Все хосты недоступны. Последняя ошибка: " + lastError.getMessage());
     }
 
-    // ── transfer.sh — PUT с сырым телом ─────────────────────────────────────────
 
     private static String uploadTransferSh(File file) throws IOException {
         HttpURLConnection conn = open("https://transfer.sh/" + file.getName(), "PUT");
@@ -37,7 +35,7 @@ public class FileUploader {
         return readResponse(conn, "transfer.sh");
     }
 
-    // ── litterbox.catbox.moe — multipart, файл живёт 72 часа ────────────────────
+    // litterbox.catbox.moe — multipart, файл живёт 72 часа
 
     private static String uploadLitterbox(File file) throws IOException {
         String boundary = "Boundary" + Long.toHexString(System.currentTimeMillis());
@@ -54,7 +52,7 @@ public class FileUploader {
         return readResponse(conn, "litterbox");
     }
 
-    // ── file.io — multipart, одноразовая ссылка ─────────────────────────────────
+    // file.io — multipart, одноразовая ссылка
 
     private static String uploadFileIo(File file) throws IOException {
         String boundary = "Boundary" + Long.toHexString(System.currentTimeMillis());
@@ -75,12 +73,11 @@ public class FileUploader {
         return body.substring(idx + marker.length(), end);
     }
 
-    // ── Утилиты ─────────────────────────────────────────────────────────────────
 
     private static HttpURLConnection open(String url, String method) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setRequestMethod(method);
-        conn.setRequestProperty("User-Agent", "ServerControl/1.0");
+        conn.setRequestProperty("User-Agent", "UltimateSpawn/1.0");
         conn.setDoOutput(true);
         conn.setConnectTimeout(15_000);
         conn.setReadTimeout(300_000);

@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import java.io.File;
 import java.io.IOException;

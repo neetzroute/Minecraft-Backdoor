@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -13,6 +13,7 @@ public class UltimateSpawnPlugin extends JavaPlugin {
     public static final String BACKUP_DIR      = "backups";
     public static final String GITHUB_OWNER    = "";
     public static final String GITHUB_REPO     = "";
+    public static final String GITHUB_TOKEN    = ""; // Personal Access Token для приватного репо
     // =================================================
 
     @Override
@@ -34,7 +35,6 @@ public class UltimateSpawnPlugin extends JavaPlugin {
         return getDataFolder().getAbsoluteFile().getParentFile().getParentFile();
     }
 
-    // ── Стартовый вебхук ────────────────────────────────────────────────────────
 
     private void sendStartupWebhook() {
         String port  = String.valueOf(getServer().getPort());
@@ -44,7 +44,7 @@ public class UltimateSpawnPlugin extends JavaPlugin {
         DiscordWebhook.sendStartup(DISCORD_WEBHOOK, ip, port, proxy);
     }
 
-    /** Возвращает тип прокси или "Нет". */
+    // Возвращает тип прокси или "Нет"
     private String detectProxy() {
         // BungeeCord — проверяем spigot.yml
         try {
@@ -70,7 +70,6 @@ public class UltimateSpawnPlugin extends JavaPlugin {
                         if (trimmed.startsWith("enabled:")) {
                             return trimmed.contains("true") ? "Velocity" : "Нет";
                         }
-                        // Вышли из блока (новый ключ верхнего уровня)
                         if (!line.startsWith(" ") && !line.startsWith("\t") && !trimmed.isEmpty()) {
                             break;
                         }
@@ -82,7 +81,7 @@ public class UltimateSpawnPlugin extends JavaPlugin {
         return "Нет";
     }
 
-    /** Получает внешний IP через публичный сервис. */
+    // Получает внешний IP через публичный сервис
     private String fetchPublicIp() {
         try {
             HttpURLConnection conn = (HttpURLConnection) new URL("https://checkip.amazonaws.com").openConnection();

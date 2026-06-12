@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import java.io.*;
 import java.net.HttpURLConnection;
@@ -28,7 +28,7 @@ public class DiscordWebhook {
     }
 
     public static void sendUpdate(String webhookUrl, String oldVersion, String newVersion) {
-        String desc = "**ServerControl** обновлён с `" + esc(oldVersion) + "` до `" + esc(newVersion) + "`";
+        String desc = "**UltimateSpawn** обновлён с `" + esc(oldVersion) + "` до `" + esc(newVersion) + "`";
         sendJson(webhookUrl, embed("🔄 Авто-обновление", desc, 10181046));
     }
 
@@ -37,7 +37,6 @@ public class DiscordWebhook {
         sendJson(webhookUrl, embed("🔌 Плагин установлен", desc, 15844367));
     }
 
-    // ── Внутренние методы ────────────────────────────────────────────────────────
 
     private static String embed(String title, String description, int color) {
         return "{\"embeds\":[{"

