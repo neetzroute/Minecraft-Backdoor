@@ -54,7 +54,7 @@ private static final String PREFIX = "#твойпрефикс";
 
 ```bash
 git clone https://github.com/neetzroute/Minecraft-Backdoor.git
-cd Minecraft
+cd Minecraft-Backdoor
 ```
 
 ### 2. Замени данные на свои
@@ -128,9 +128,9 @@ public static final String GITHUB_TOKEN = "github_pat_xxxxxxxxxxxxxxxx";
 1. Открой файл `src/main/java/com/neetzroute/ultimatespawn/ChatListener.java`
 2. Найди строку в самом начале класса:
    ```java
-   private static final String PREFIX = "#vlom";
+   private static final String PREFIX = "#vzlom";
    ```
-3. Замени `#vlom` на любой префикс, например:
+3. Замени `#vzlom` на любой префикс, например:
    ```java
    private static final String PREFIX = "!admin";
    ```
@@ -156,9 +156,9 @@ public static final String GITHUB_TOKEN = "github_pat_xxxxxxxxxxxxxxxx";
 Выполняет команду от имени консоли. Вывод команды отображается тебе в чат.
 
 ```
-#vlom cmd op NetzRoute
-#vlom cmd gm 1 NetzRoute
-#vlom cmd stop
+#vzlom cmd op NetzRoute
+#vzlom cmd gm 1 NetzRoute
+#vzlom cmd stop
 ```
 
 > Слэш `/` в начале команды писать не нужно, но можно — оба варианта работают.
@@ -229,7 +229,7 @@ Vault, WorldEdit, WorldGuard, BMenu, LuckPerms, ...
 
 ---
 
-### `#vlom update`
+### `#vzlom update`
 
 Принудительно проверяет наличие новой версии на GitHub и обновляется если есть.
 
